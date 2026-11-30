@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from kubex.core.json_pointer import JsonPointer
+from kubex.core.patch import JsonPointer
 
 
 @pytest.mark.parametrize(
@@ -73,15 +73,15 @@ def test_json_pointer_div_returns_json_pointer() -> None:
 @pytest.mark.parametrize(
     ("pointer", "expected"),
     (
-        ("", []),
-        ("/foo", ["foo"]),
-        ("/foo/bar/baz", ["foo", "bar", "baz"]),
-        ("/", [""]),
-        ("/a~0b", ["a~b"]),
-        ("/a~1b", ["a/b"]),
+        ("", ()),
+        ("/foo", ("foo",)),
+        ("/foo/bar/baz", ("foo", "bar", "baz")),
+        ("/", ("",)),
+        ("/a~0b", ("a~b",)),
+        ("/a~1b", ("a/b",)),
     ),
 )
-def test_json_pointer_tokens(pointer: str, expected: list[str]) -> None:
+def test_json_pointer_tokens(pointer: str, expected: tuple[str, ...]) -> None:
     assert JsonPointer(pointer).tokens == expected
 
 
@@ -94,14 +94,14 @@ def test_json_pointer_tokens_roundtrip() -> None:
 @pytest.mark.parametrize(
     ("pointer", "expected_tokens"),
     (
-        ("", []),
-        ("/", [""]),
-        ("/a~1b", ["a/b"]),
-        ("/m~0n", ["m~n"]),
+        ("", ()),
+        ("/", ("",)),
+        ("/a~1b", ("a/b",)),
+        ("/m~0n", ("m~n",)),
     ),
 )
 def test_json_pointer_rfc6901_examples(
-    pointer: str, expected_tokens: list[str]
+    pointer: str, expected_tokens: tuple[str, ...]
 ) -> None:
     assert JsonPointer(pointer).tokens == expected_tokens
 
@@ -121,10 +121,11 @@ def test_json_pointer_pydantic_accepts_empty_string() -> None:
     assert isinstance(m.path, JsonPointer)
 
 
-def test_json_pointer_pydantic_preserves_instance() -> None:
+def test_json_pointer_pydantic_accepts_instance() -> None:
     ptr = JsonPointer("/a/b")
     m = _PointerModel(path=ptr)
-    assert m.path is ptr
+    assert isinstance(m.path, JsonPointer)
+    assert m.path == ptr
 
 
 def test_json_pointer_pydantic_rejects_invalid() -> None:

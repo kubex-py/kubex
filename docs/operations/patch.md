@@ -66,6 +66,8 @@ Strategic merge patch is not available for custom resources — use `MergePatch`
 
 ## `JsonPatch`
 
+`JsonPatch` needs the `jsonpatch` extra: `pip install "kubex[jsonpatch]"`.
+
 JSON Patch (RFC 6902) describes a sequence of operations (`add`, `remove`, `replace`, `move`, `copy`, `test`) using JSON Pointer paths. Build patches incrementally using the fluent API:
 
 ```python
@@ -118,8 +120,7 @@ patch = patch.replace(label_path, "v2")
 You can also construct a `JsonPatch` from a list of operation objects directly:
 
 ```python
-from kubex.core.patch import JsonPatch
-from kubex.core.json_patch import JsonPatchAdd, JsonPatchRemove
+from kubex.core.patch import JsonPatch, JsonPatchAdd, JsonPatchRemove
 
 patch = JsonPatch(
     [

@@ -1,21 +1,23 @@
 from __future__ import annotations
 
 import json
-from typing import Any, ClassVar, Generic, Protocol, TypeVar
+from importlib import import_module
+from typing import TYPE_CHECKING, Any, ClassVar, Final, Generic, Protocol, TypeVar
 
 from pydantic import BaseModel
 
-from kubex.core.json_patch import (
-    JsonPatch,
-    JsonPatchAdd,
-    JsonPatchCopy,
-    JsonPatchMove,
-    JsonPatchOperation,
-    JsonPatchRemove,
-    JsonPatchReplace,
-    JsonPatchTest,
-)
-from kubex.core.json_pointer import JsonPointer
+if TYPE_CHECKING:
+    from pydantic_jsonpatcher import (
+        JsonPatch,
+        JsonPatchAdd,
+        JsonPatchCopy,
+        JsonPatchMove,
+        JsonPatchOperation,
+        JsonPatchRemove,
+        JsonPatchReplace,
+        JsonPatchTest,
+    )
+    from pydantic_jsonpointer import JsonPointer
 
 __all__ = [
     "ApplyPatch",
@@ -33,19 +35,52 @@ __all__ = [
     "StrategicMergePatch",
 ]
 
+# The names of the optional `jsonpatch` extra, by the library that has them.
+_LIBRARY_NAMES: Final[dict[str, str]] = {
+    "JsonPatch": "pydantic_jsonpatcher",
+    "JsonPatchAdd": "pydantic_jsonpatcher",
+    "JsonPatchCopy": "pydantic_jsonpatcher",
+    "JsonPatchMove": "pydantic_jsonpatcher",
+    "JsonPatchOperation": "pydantic_jsonpatcher",
+    "JsonPatchRemove": "pydantic_jsonpatcher",
+    "JsonPatchReplace": "pydantic_jsonpatcher",
+    "JsonPatchTest": "pydantic_jsonpatcher",
+    "JsonPointer": "pydantic_jsonpointer",
+}
+
+# Hidden from type checkers, which would take it to mean that the module has every name.
+if not TYPE_CHECKING:
+
+    def __getattr__(name: str) -> Any:
+        library = _LIBRARY_NAMES.get(name)
+        if library is None:
+            raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+        try:
+            module = import_module(library)
+        except ModuleNotFoundError as exc:
+            if exc.name not in _LIBRARY_NAMES.values():
+                raise
+            raise ImportError(
+                f"{library.replace('_', '-')} is required for {name}; "
+                "install it with `pip install kubex[jsonpatch]`",
+                name=library,
+            ) from exc
+        return getattr(module, name)
+
+
 P = TypeVar("P", bound=BaseModel)
 
 
 class Patch(Protocol):
+    """A patch the API accepts: its media type, and its body as `serialize()` writes it.
+
+    The patch types below take arguments in `serialize()`; pydantic-jsonpatcher's
+    `JsonPatch` takes none. Requests are built without any.
+    """
+
     content_type_header: ClassVar[str]
 
-    def serialize(
-        self,
-        *,
-        by_alias: bool = True,
-        exclude_unset: bool = True,
-        exclude_none: bool = True,
-    ) -> str | bytes: ...
+    def serialize(self) -> str | bytes: ...
 
 
 class ApplyPatch(Patch, Generic[P]):

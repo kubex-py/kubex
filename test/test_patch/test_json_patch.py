@@ -6,8 +6,7 @@ from typing import Any
 import pytest
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from kubex.core.json_pointer import JsonPointer
-from kubex.core.json_patch import (
+from kubex.core.patch import (
     JsonPatch,
     JsonPatchAdd,
     JsonPatchCopy,
@@ -16,6 +15,7 @@ from kubex.core.json_patch import (
     JsonPatchRemove,
     JsonPatchReplace,
     JsonPatchTest,
+    JsonPointer,
 )
 
 
@@ -169,13 +169,6 @@ def test_serialize_all_operations() -> None:
     ]
 
 
-def test_serialize_by_alias_false_still_uses_from_alias() -> None:
-    """by_alias=False must not produce 'from_' — RFC 6902 requires 'from'."""
-    patch = JsonPatch([JsonPatchMove(path="/a", from_="/b")])
-    result = json.loads(patch.serialize(by_alias=False))
-    assert result == [{"op": "move", "path": "/a", "from": "/b"}]
-
-
 def test_content_type_header() -> None:
     assert JsonPatch.content_type_header == "application/json-patch+json"
 
@@ -310,13 +303,6 @@ def test_serialize_preserves_none_value() -> None:
     patch = JsonPatch([JsonPatchAdd(path="/x", value=None)])
     result = json.loads(patch.serialize())
     assert result == [{"op": "add", "path": "/x", "value": None}]
-
-
-def test_serialize_exclude_unset_still_includes_op() -> None:
-    """exclude_unset is ignored: op defaults must still appear in output."""
-    patch = JsonPatch([JsonPatchAdd(path="/x", value=1)])
-    result = json.loads(patch.serialize(exclude_unset=True))
-    assert result[0]["op"] == "add"
 
 
 def test_builder_instances_are_independent() -> None:

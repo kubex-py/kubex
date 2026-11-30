@@ -58,6 +58,10 @@ httpx-ws = [
     "httpx>=0.27.2",
     "httpx-ws>=0.7",
 ]
+jsonpatch = [
+    # Pre-1.0 minor releases may break; widen to >=1,<2 after pydantic-jsonpatcher 1.0.
+    "pydantic-jsonpatcher>=0.1.0b1,<0.2",
+]
 "k8s-1.32" = [
     "kubex-k8s-1-32",
 ]
