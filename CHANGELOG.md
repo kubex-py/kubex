@@ -9,8 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The `Patch` protocol's `serialize()` takes no arguments. `MergePatch`, `StrategicMergePatch`
-  and `ApplyPatch` keep theirs.
+- **Breaking:** the `Patch` protocol's `serialize()` takes no arguments: code holding a `Patch`
+  can no longer pass `by_alias`, `exclude_unset` or `exclude_none`. `MergePatch`,
+  `StrategicMergePatch` and `ApplyPatch` keep theirs.
 
 ### Removed
 
@@ -21,14 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   [pydantic-jsonpointer](https://github.com/kubex-py/pydantic-jsonpointer). Run
   `pip install pydantic-jsonpatcher`, which installs both, and import from
   `pydantic_jsonpatcher` and `pydantic_jsonpointer` instead of `kubex.core.patch`. Requests are
-  the same as before. In Python:
-  - `JsonPointer.tokens` is a tuple, not a list.
-  - An operation's `op` is a `pydantic_jsonpatcher.Operation` member. It equals the plain string
-    (`op == "add"`), but `str(op)` and f-strings give `Operation.ADD`; use `op.value`.
-  - `JsonPatch.serialize()` takes no arguments. It ignored them before.
-  - Validating a `JsonPointer` (e.g. as an operation's `path`) makes a new instance, of the
-    class `JsonPointer` even for an instance of a subclass.
-  - `JsonPointer(value)` raises `TypeError` for a `value` that is not a string.
+  the same as before.
 
 ## [0.1.0-beta.6] - 2026-11-24
 
