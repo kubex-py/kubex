@@ -101,9 +101,7 @@ kubex/                          # Main package — PEP 420 namespace package (no
     ├── invalid_object.py       # InvalidObject (raw + ValidationError + parsed ObjectMetadata) and ListWithInvalid(ListEntity)
                                 #   — what list()/watch(invalid=InvalidObjects.INCLUDE) return for objects that do not fit the model
     ├── patch.py                # Patch protocol + ApplyPatch, MergePatch, StrategicMergePatch
-                                #   Re-exports the JsonPatch* names and JsonPointer lazily (module __getattr__) from the optional
-                                #   pydantic-jsonpatcher and pydantic-jsonpointer (`jsonpatch` extra); ImportError with the
-                                #   install hint without them
+                                #   JsonPatch/JsonPointer are not kubex's: pydantic-jsonpatcher's JsonPatch matches the protocol
     ├── subresource.py          # Subresource definitions
     ├── exec_channels.py        # WebSocket channel protocol (V5ChannelProtocol, channel ID constants, select_protocol()) + portforward helpers (data_channel_for_port_index, error_channel_for_port_index, port_prefix_encode/decode)
     ├── watch_event.py          # WatchEvent[ResourceType] (+ is_initial_events_end), InvalidWatchEvent and EventType enum
@@ -163,9 +161,8 @@ test/                           # Test suite
 │   ├── test_admission.py       # AdmissionReview parsing (typed + raw objects), allow()/deny() wire output, base64 patch
 │   └── test_eviction.py        # Eviction model tests
 ├── test_patch/                 # Unit tests for patch models
-│   ├── test_jsonpatch_extra.py # Lazy re-exports of the jsonpatch extra: missing-extra ImportError
-│   ├── test_json_patch.py      # JSON Patch operation model tests
-│   └── test_json_pointer.py    # JSON Pointer (RFC 6901) tests
+│   ├── test_json_patch.py      # pydantic-jsonpatcher's JsonPatch as a Patch; kubex imports without the JSON Patch libraries
+│   └── test_json_pointer.py    # JsonPointer cases pydantic-jsonpointer's own tests don't cover yet
 ├── test_request_builder/       # Unit tests for request builder methods
 │   ├── test_builder.py         # Core RequestBuilder methods (get, list, create, delete, replace, patch, watch)
 │   ├── test_create_subresource.py # create_subresource() method tests
@@ -235,8 +232,8 @@ lychee.toml                     # Link checker configuration
   - `httpx>=0.27.2` — primary HTTP client
   - `httpx-ws>=0.7` — WebSocket support for the httpx client (required for `exec` and `attach`); install via the dedicated `httpx-ws` extra (`kubex[httpx-ws]`), which also pulls in `httpx`. The plain `httpx` extra deliberately omits it so non-WebSocket installs stay slim.
   - `aiohttp>=3.11.2` — alternative HTTP client (built-in WebSocket support via `ws_connect`); the `aiohttp` extra also declares `multidict>=4.5`, which `kubex/client/aiohttp.py` imports directly
-  - `pydantic-jsonpatcher>=0.1.0b1,<0.2` — `JsonPatch` and its operations, and (through pydantic-jsonpointer) `JsonPointer`; the `jsonpatch` extra. Never import either library at module level in `kubex`, only under `TYPE_CHECKING` or lazily, as `kubex.core.patch` does.
 - **Model extras**: `k8s-1.32` … `k8s-1.38` install the `kubex-k8s-1-NN` packages from PyPI
+- **JSON Patch**: `JsonPatch` and `JsonPointer` come from pydantic-jsonpatcher and pydantic-jsonpointer, dev dependencies only (tests, examples). Never import them in `kubex`; users install pydantic-jsonpatcher themselves.
 - **Dev deps** include `kubex-k8s-1-35` (from PyPI, used for tests) and testing/linting tools
 - **Version** is stored in `kubex/__version__.py` and referenced from `pyproject.toml` via hatch
 

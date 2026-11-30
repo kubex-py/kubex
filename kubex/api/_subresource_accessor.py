@@ -165,9 +165,9 @@ class ResourceSubresourceAccessor(Generic[ResourceType]):
         Args:
             name: The name of the resource whose subresource to patch.
             patch: The patch to send: ``ApplyPatch`` (server-side apply),
-                ``MergePatch``, ``StrategicMergePatch`` or ``JsonPatch``. Its type
-                sets the request's ``Content-Type``. The API server only persists
-                the part this subresource covers.
+                ``MergePatch``, ``StrategicMergePatch`` or pydantic-jsonpatcher's
+                ``JsonPatch``. Its type sets the request's ``Content-Type``. The API
+                server only persists the part this subresource covers.
             namespace: The namespace of the namespaced resource. If not provided,
                 the namespace provided when creating the API will be used.
                 The namespace is required for namespaced resources.

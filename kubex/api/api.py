@@ -555,8 +555,8 @@ class Api(Generic[ResourceType]):
         Args:
             name: The name of the resource to patch.
             patch: The patch to send: ``ApplyPatch`` (server-side apply),
-                ``MergePatch``, ``StrategicMergePatch`` or ``JsonPatch``. Its type
-                sets the request's ``Content-Type``.
+                ``MergePatch``, ``StrategicMergePatch`` or pydantic-jsonpatcher's
+                ``JsonPatch``. Its type sets the request's ``Content-Type``.
             namespace: The namespace of the namespaced resource to patch. If not provided,
                 the namespace provided when creating the API will be used.
                 The namespace is required for namespaced resources.

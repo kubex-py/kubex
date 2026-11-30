@@ -13,6 +13,7 @@ import typing
 from typing import Any, Callable
 
 import pytest
+from pydantic_jsonpatcher import JsonPatch
 
 from kubex.core.params import (
     AttachOptions,
@@ -26,7 +27,7 @@ from kubex.core.params import (
     PostOptions,
     WatchOptions,
 )
-from kubex.core.patch import JsonPatch, Patch
+from kubex.core.patch import Patch
 from kubex.core.request import Request
 from kubex.core.request_builder import builder as builder_module
 from kubex.core.request_builder._paths import path_segment

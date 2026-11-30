@@ -8,7 +8,7 @@
 |---|---|---|
 | `MergePatch` | `kubex.core.patch` | `application/merge-patch+json` |
 | `StrategicMergePatch` | `kubex.core.patch` | `application/strategic-merge-patch+json` |
-| `JsonPatch` | `kubex.core.patch` | `application/json-patch+json` |
+| `JsonPatch` | `pydantic_jsonpatcher` ([separate package](#jsonpatch)) | `application/json-patch+json` |
 | `ApplyPatch` | `kubex.core.patch` | `application/apply-patch+yaml` (server-side apply) |
 
 ## `MergePatch`
@@ -66,12 +66,24 @@ Strategic merge patch is not available for custom resources — use `MergePatch`
 
 ## `JsonPatch`
 
-`JsonPatch` needs the `jsonpatch` extra: `pip install "kubex[jsonpatch]"`.
+`JsonPatch` comes from [pydantic-jsonpatcher](https://github.com/kubex-py/pydantic-jsonpatcher), a separate package that kubex does not install:
+
+=== "uv"
+
+    ```shell
+    uv add pydantic-jsonpatcher
+    ```
+
+=== "pip"
+
+    ```shell
+    pip install pydantic-jsonpatcher
+    ```
 
 JSON Patch (RFC 6902) describes a sequence of operations (`add`, `remove`, `replace`, `move`, `copy`, `test`) using JSON Pointer paths. Build patches incrementally using the fluent API:
 
 ```python
-from kubex.core.patch import JsonPatch
+from pydantic_jsonpatcher import JsonPatch
 
 json_patch = JsonPatch().add("/metadata/labels/version", "v1")
 patched = await api.patch("example-deploy", json_patch)
@@ -92,10 +104,11 @@ patch = (
 
 ### Building paths with `JsonPointer`
 
-`JsonPointer` is accepted anywhere a path string is, and it handles RFC 6901 escaping for you. Build a pointer by chaining the `/` operator from a base, or from a tuple of unescaped tokens:
+`JsonPointer` comes from [pydantic-jsonpointer](https://github.com/kubex-py/pydantic-jsonpointer), which pydantic-jsonpatcher installs. It is accepted anywhere a path string is, and it handles RFC 6901 escaping for you. Build a pointer by chaining the `/` operator from a base, or from a tuple of unescaped tokens:
 
 ```python
-from kubex.core.patch import JsonPatch, JsonPointer
+from pydantic_jsonpatcher import JsonPatch
+from pydantic_jsonpointer import JsonPointer
 
 # Chained operator — ideal when a fixed prefix is reused
 annotation_path = JsonPointer("/metadata") / "annotations" / "example.com/patched"
@@ -111,7 +124,7 @@ patch = patch.replace(label_path, "v2")
 !!! note "JSON Pointer escaping"
     Per RFC 6901, `/` inside a key is escaped as `~1` and `~` is escaped as `~0`. For example, the annotation key `example.com/patched` becomes the path segment `example.com~1patched`.
 
-    Kubex can do this for you — pass a `JsonPointer` instead of a raw string:
+    `JsonPointer` can do this for you — pass one instead of a raw string:
     `JsonPointer.from_tokens("metadata", "annotations", "example.com/patched")`
     or `JsonPointer("/metadata") / "annotations" / "example.com/patched"`. Both
     yield `/metadata/annotations/example.com~1patched` with the slash escaped
@@ -120,7 +133,7 @@ patch = patch.replace(label_path, "v2")
 You can also construct a `JsonPatch` from a list of operation objects directly:
 
 ```python
-from kubex.core.patch import JsonPatch, JsonPatchAdd, JsonPatchRemove
+from pydantic_jsonpatcher import JsonPatch, JsonPatchAdd, JsonPatchRemove
 
 patch = JsonPatch(
     [
@@ -186,9 +199,11 @@ patched = await api.patch(
 ```python
 from typing import cast
 
+from pydantic_jsonpatcher import JsonPatch
+
 from kubex.api import Api
 from kubex.client import create_client
-from kubex.core.patch import ApplyPatch, JsonPatch, MergePatch, StrategicMergePatch
+from kubex.core.patch import ApplyPatch, MergePatch, StrategicMergePatch
 from kubex.k8s.v1_35.apps.v1.deployment import Deployment
 from kubex.k8s.v1_35.apps.v1.deployment_spec import DeploymentSpec
 from kubex.k8s.v1_35.core.v1.container import Container

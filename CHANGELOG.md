@@ -7,19 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- The `jsonpatch` extra, which installs
-  [pydantic-jsonpatcher](https://github.com/kubex-py/pydantic-jsonpatcher) and
-  [pydantic-jsonpointer](https://github.com/kubex-py/pydantic-jsonpointer).
-
 ### Changed
 
-- **Breaking:** `JsonPatch`, the `JsonPatch*` operations and `JsonPointer` are
-  pydantic-jsonpatcher's and pydantic-jsonpointer's types now, and need the `jsonpatch` extra:
-  `pip install "kubex[jsonpatch]"`. They are still imported from `kubex.core.patch`, where
-  using them without the extra raises an `ImportError`. Requests are the same as before. In
-  Python:
+- The `Patch` protocol's `serialize()` takes no arguments. `MergePatch`, `StrategicMergePatch`
+  and `ApplyPatch` keep theirs.
+
+### Removed
+
+- **Breaking:** `JsonPatch`, the `JsonPatch*` operations and `JsonPointer`, with the modules
+  `kubex.core.json_patch` and `kubex.core.json_pointer`. They are separate libraries now, which
+  kubex does not depend on:
+  [pydantic-jsonpatcher](https://github.com/kubex-py/pydantic-jsonpatcher) and
+  [pydantic-jsonpointer](https://github.com/kubex-py/pydantic-jsonpointer). Run
+  `pip install pydantic-jsonpatcher`, which installs both, and import from
+  `pydantic_jsonpatcher` and `pydantic_jsonpointer` instead of `kubex.core.patch`. Requests are
+  the same as before. In Python:
   - `JsonPointer.tokens` is a tuple, not a list.
   - An operation's `op` is a `pydantic_jsonpatcher.Operation` member. It equals the plain string
     (`op == "add"`), but `str(op)` and f-strings give `Operation.ADD`; use `op.value`.
@@ -27,13 +29,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Validating a `JsonPointer` (e.g. as an operation's `path`) makes a new instance, of the
     class `JsonPointer` even for an instance of a subclass.
   - `JsonPointer(value)` raises `TypeError` for a `value` that is not a string.
-- The `Patch` protocol's `serialize()` takes no arguments. `MergePatch`, `StrategicMergePatch`
-  and `ApplyPatch` keep theirs.
-
-### Removed
-
-- **Breaking:** the modules `kubex.core.json_patch` and `kubex.core.json_pointer`. Import from
-  `kubex.core.patch` instead.
 
 ## [0.1.0-beta.6] - 2026-11-24
 

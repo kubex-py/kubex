@@ -190,9 +190,9 @@ class MetadataAccessor(Generic[ResourceType]):
             name: The name of the resource to patch.
             patch: The patch to send, typically changing labels or annotations:
                 ``ApplyPatch`` (server-side apply), ``MergePatch``,
-                ``StrategicMergePatch`` or ``JsonPatch``. Its type sets the request's
-                ``Content-Type``. An ``ApplyPatch`` body is sent with the target
-                resource's ``apiVersion`` and ``kind``.
+                ``StrategicMergePatch`` or pydantic-jsonpatcher's ``JsonPatch``. Its
+                type sets the request's ``Content-Type``. An ``ApplyPatch`` body is
+                sent with the target resource's ``apiVersion`` and ``kind``.
             namespace: The namespace of the namespaced resource to patch. If not provided,
                 the namespace provided when creating the API will be used.
                 The namespace is required for namespaced resources.

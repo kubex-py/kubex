@@ -118,10 +118,10 @@ updated = await api.resize.patch(
 )
 ```
 
-`JsonPatch` is also accepted — it lets you replace a single nested field without re-sending the rest of the container spec:
+[`JsonPatch`](../operations/patch.md#jsonpatch) from pydantic-jsonpatcher is also accepted — it lets you replace a single nested field without re-sending the rest of the container spec:
 
 ```python
-from kubex.core.patch import JsonPatch
+from pydantic_jsonpatcher import JsonPatch
 
 # Bump main container memory request to 256Mi (containers[0] = "main")
 updated = await api.resize.patch(

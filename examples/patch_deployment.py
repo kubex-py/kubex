@@ -1,8 +1,10 @@
 from typing import cast
 
+from pydantic_jsonpatcher import JsonPatch
+
 from kubex.api import Api
 from kubex.client import create_client
-from kubex.core.patch import ApplyPatch, JsonPatch, MergePatch, StrategicMergePatch
+from kubex.core.patch import ApplyPatch, MergePatch, StrategicMergePatch
 from kubex.k8s.v1_35.apps.v1.deployment import Deployment
 from kubex.k8s.v1_35.apps.v1.deployment_spec import DeploymentSpec
 from kubex.k8s.v1_35.core.v1.container import Container

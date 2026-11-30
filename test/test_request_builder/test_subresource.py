@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 import pytest
+from pydantic_jsonpatcher import JsonPatch
 
 from kubex.core.params import (
     FieldValidation,
@@ -10,7 +11,7 @@ from kubex.core.params import (
     PostOptions,
     Timeout,
 )
-from kubex.core.patch import JsonPatch, MergePatch, StrategicMergePatch
+from kubex.core.patch import MergePatch, StrategicMergePatch
 from kubex.core.request_builder.builder import RequestBuilder
 from pydantic import BaseModel
 
