@@ -2270,8 +2270,8 @@
 <a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="p">),</span>
 <a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">)</span>
 </code></pre></div>
-<p><code>JsonPatch</code> is also accepted for operation-level control (e.g., conditional updates with <code>test</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kubex.core.patch</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonPatch</span>
+<p><a href="../../operations/patch/#jsonpatch"><code>JsonPatch</code></a> from pydantic-jsonpatcher is also accepted for operation-level control (e.g., conditional updates with <code>test</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic_jsonpatcher</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonPatch</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">updated</span> <span class="o">=</span> <span class="k">await</span> <span class="n">api</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="s2">"my-deployment"</span><span class="p">,</span>

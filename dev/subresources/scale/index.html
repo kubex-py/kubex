@@ -2239,8 +2239,8 @@
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span>
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"New desired replicas: </span><span class="si">{</span><span class="n">updated</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">replicas</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<p><code>JsonPatch</code> is also accepted — useful when you want operation-level control such as <code>test</code> for optimistic concurrency:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kubex.core.patch</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonPatch</span>
+<p><a href="../../operations/patch/#jsonpatch"><code>JsonPatch</code></a> from pydantic-jsonpatcher is also accepted — useful when you want operation-level control such as <code>test</code> for optimistic concurrency:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic_jsonpatcher</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonPatch</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">updated</span> <span class="o">=</span> <span class="k">await</span> <span class="n">api</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="s2">"my-deployment"</span><span class="p">,</span>

@@ -7320,13 +7320,13 @@ plugin or OIDC token refresh failed.</p>
                 <code>patch</code>
             </td>
             <td>
-                  <code><span title="kubex.core.patch.Patch">Patch</span></code>
+                  <code><a class="autorefs autorefs-internal" title="Patch (kubex.core.patch.Patch)" href="../core/#kubex.core.patch.Patch">Patch</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The patch to send: <code>ApplyPatch</code> (server-side apply),
-<code>MergePatch</code>, <code>StrategicMergePatch</code> or <code>JsonPatch</code>. Its type
-sets the request's <code>Content-Type</code>.</p>
+<code>MergePatch</code>, <code>StrategicMergePatch</code> or pydantic-jsonpatcher's
+<code>JsonPatch</code>. Its type sets the request's <code>Content-Type</code>.</p>
               </div>
             </td>
             <td>
@@ -7657,8 +7657,8 @@ plugin or OIDC token refresh failed.</p>
 <a id="kubex.api.api.Api.patch--source--__codelineno-0-555" name="kubex.api.api.Api.patch--source--__codelineno-0-555"></a><span class="sd">    Args:</span>
 <a id="kubex.api.api.Api.patch--source--__codelineno-0-556" name="kubex.api.api.Api.patch--source--__codelineno-0-556"></a><span class="sd">        name: The name of the resource to patch.</span>
 <a id="kubex.api.api.Api.patch--source--__codelineno-0-557" name="kubex.api.api.Api.patch--source--__codelineno-0-557"></a><span class="sd">        patch: The patch to send: ``ApplyPatch`` (server-side apply),</span>
-<a id="kubex.api.api.Api.patch--source--__codelineno-0-558" name="kubex.api.api.Api.patch--source--__codelineno-0-558"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or ``JsonPatch``. Its type</span>
-<a id="kubex.api.api.Api.patch--source--__codelineno-0-559" name="kubex.api.api.Api.patch--source--__codelineno-0-559"></a><span class="sd">            sets the request's ``Content-Type``.</span>
+<a id="kubex.api.api.Api.patch--source--__codelineno-0-558" name="kubex.api.api.Api.patch--source--__codelineno-0-558"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or pydantic-jsonpatcher's</span>
+<a id="kubex.api.api.Api.patch--source--__codelineno-0-559" name="kubex.api.api.Api.patch--source--__codelineno-0-559"></a><span class="sd">            ``JsonPatch``. Its type sets the request's ``Content-Type``.</span>
 <a id="kubex.api.api.Api.patch--source--__codelineno-0-560" name="kubex.api.api.Api.patch--source--__codelineno-0-560"></a><span class="sd">        namespace: The namespace of the namespaced resource to patch. If not provided,</span>
 <a id="kubex.api.api.Api.patch--source--__codelineno-0-561" name="kubex.api.api.Api.patch--source--__codelineno-0-561"></a><span class="sd">            the namespace provided when creating the API will be used.</span>
 <a id="kubex.api.api.Api.patch--source--__codelineno-0-562" name="kubex.api.api.Api.patch--source--__codelineno-0-562"></a><span class="sd">            The namespace is required for namespaced resources.</span>
@@ -10634,14 +10634,14 @@ plugin or OIDC token refresh failed.</p>
                 <code>patch</code>
             </td>
             <td>
-                  <code><span title="kubex.core.patch.Patch">Patch</span></code>
+                  <code><a class="autorefs autorefs-internal" title="Patch (kubex.core.patch.Patch)" href="../core/#kubex.core.patch.Patch">Patch</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The patch to send: <code>ApplyPatch</code> (server-side apply),
-<code>MergePatch</code>, <code>StrategicMergePatch</code> or <code>JsonPatch</code>, e.g. a
-<code>MergePatch</code> setting <code>spec.replicas</code>. Its type sets the
-request's <code>Content-Type</code>.</p>
+<code>MergePatch</code>, <code>StrategicMergePatch</code> or pydantic-jsonpatcher's
+<code>JsonPatch</code>, e.g. a <code>MergePatch</code> setting <code>spec.replicas</code>. Its
+type sets the request's <code>Content-Type</code>.</p>
               </div>
             </td>
             <td>
@@ -10972,9 +10972,9 @@ plugin or OIDC token refresh failed.</p>
 <a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-168" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-168"></a><span class="sd">    Args:</span>
 <a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-169" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-169"></a><span class="sd">        name: The name of the resource whose scale to patch.</span>
 <a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-170" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-170"></a><span class="sd">        patch: The patch to send: ``ApplyPatch`` (server-side apply),</span>
-<a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-171" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-171"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or ``JsonPatch``, e.g. a</span>
-<a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-172" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-172"></a><span class="sd">            ``MergePatch`` setting ``spec.replicas``. Its type sets the</span>
-<a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-173" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-173"></a><span class="sd">            request's ``Content-Type``.</span>
+<a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-171" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-171"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or pydantic-jsonpatcher's</span>
+<a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-172" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-172"></a><span class="sd">            ``JsonPatch``, e.g. a ``MergePatch`` setting ``spec.replicas``. Its</span>
+<a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-173" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-173"></a><span class="sd">            type sets the request's ``Content-Type``.</span>
 <a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-174" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-174"></a><span class="sd">        namespace: The namespace of the namespaced resource. If not provided,</span>
 <a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-175" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-175"></a><span class="sd">            the namespace provided when creating the API will be used.</span>
 <a id="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-176" name="kubex.api._scale.ScaleAccessor.patch--source--__codelineno-0-176"></a><span class="sd">            The namespace is required for namespaced resources.</span>
@@ -11911,14 +11911,14 @@ plugin or OIDC token refresh failed.</p>
                 <code>patch</code>
             </td>
             <td>
-                  <code><span title="kubex.core.patch.Patch">Patch</span></code>
+                  <code><a class="autorefs autorefs-internal" title="Patch (kubex.core.patch.Patch)" href="../core/#kubex.core.patch.Patch">Patch</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The patch to send: <code>ApplyPatch</code> (server-side apply),
-<code>MergePatch</code>, <code>StrategicMergePatch</code> or <code>JsonPatch</code>. Its type
-sets the request's <code>Content-Type</code>. The API server only persists
-the part this subresource covers.</p>
+<code>MergePatch</code>, <code>StrategicMergePatch</code> or pydantic-jsonpatcher's
+<code>JsonPatch</code>. Its type sets the request's <code>Content-Type</code>. The API
+server only persists the part this subresource covers.</p>
               </div>
             </td>
             <td>
@@ -12251,9 +12251,9 @@ plugin or OIDC token refresh failed.</p>
 <a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-165" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-165"></a><span class="sd">    Args:</span>
 <a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-166" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-166"></a><span class="sd">        name: The name of the resource whose subresource to patch.</span>
 <a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-167" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-167"></a><span class="sd">        patch: The patch to send: ``ApplyPatch`` (server-side apply),</span>
-<a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-168" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-168"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or ``JsonPatch``. Its type</span>
-<a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-169" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-169"></a><span class="sd">            sets the request's ``Content-Type``. The API server only persists</span>
-<a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-170" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-170"></a><span class="sd">            the part this subresource covers.</span>
+<a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-168" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-168"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or pydantic-jsonpatcher's</span>
+<a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-169" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-169"></a><span class="sd">            ``JsonPatch``. Its type sets the request's ``Content-Type``. The API</span>
+<a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-170" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-170"></a><span class="sd">            server only persists the part this subresource covers.</span>
 <a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-171" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-171"></a><span class="sd">        namespace: The namespace of the namespaced resource. If not provided,</span>
 <a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-172" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-172"></a><span class="sd">            the namespace provided when creating the API will be used.</span>
 <a id="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-173" name="kubex.api._status.StatusAccessor.patch--source--__codelineno-0-173"></a><span class="sd">            The namespace is required for namespaced resources.</span>
@@ -13720,14 +13720,14 @@ plugin or OIDC token refresh failed.</p>
                 <code>patch</code>
             </td>
             <td>
-                  <code><span title="kubex.core.patch.Patch">Patch</span></code>
+                  <code><a class="autorefs autorefs-internal" title="Patch (kubex.core.patch.Patch)" href="../core/#kubex.core.patch.Patch">Patch</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The patch to send: <code>ApplyPatch</code> (server-side apply),
-<code>MergePatch</code>, <code>StrategicMergePatch</code> or <code>JsonPatch</code>. Its type
-sets the request's <code>Content-Type</code>. The API server only persists
-the part this subresource covers.</p>
+<code>MergePatch</code>, <code>StrategicMergePatch</code> or pydantic-jsonpatcher's
+<code>JsonPatch</code>. Its type sets the request's <code>Content-Type</code>. The API
+server only persists the part this subresource covers.</p>
               </div>
             </td>
             <td>
@@ -14060,9 +14060,9 @@ plugin or OIDC token refresh failed.</p>
 <a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-165" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-165"></a><span class="sd">    Args:</span>
 <a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-166" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-166"></a><span class="sd">        name: The name of the resource whose subresource to patch.</span>
 <a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-167" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-167"></a><span class="sd">        patch: The patch to send: ``ApplyPatch`` (server-side apply),</span>
-<a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-168" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-168"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or ``JsonPatch``. Its type</span>
-<a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-169" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-169"></a><span class="sd">            sets the request's ``Content-Type``. The API server only persists</span>
-<a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-170" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-170"></a><span class="sd">            the part this subresource covers.</span>
+<a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-168" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-168"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or pydantic-jsonpatcher's</span>
+<a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-169" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-169"></a><span class="sd">            ``JsonPatch``. Its type sets the request's ``Content-Type``. The API</span>
+<a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-170" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-170"></a><span class="sd">            server only persists the part this subresource covers.</span>
 <a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-171" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-171"></a><span class="sd">        namespace: The namespace of the namespaced resource. If not provided,</span>
 <a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-172" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-172"></a><span class="sd">            the namespace provided when creating the API will be used.</span>
 <a id="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-173" name="kubex.api._ephemeral_containers.EphemeralContainersAccessor.patch--source--__codelineno-0-173"></a><span class="sd">            The namespace is required for namespaced resources.</span>
@@ -15004,14 +15004,14 @@ plugin or OIDC token refresh failed.</p>
                 <code>patch</code>
             </td>
             <td>
-                  <code><span title="kubex.core.patch.Patch">Patch</span></code>
+                  <code><a class="autorefs autorefs-internal" title="Patch (kubex.core.patch.Patch)" href="../core/#kubex.core.patch.Patch">Patch</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The patch to send: <code>ApplyPatch</code> (server-side apply),
-<code>MergePatch</code>, <code>StrategicMergePatch</code> or <code>JsonPatch</code>. Its type
-sets the request's <code>Content-Type</code>. The API server only persists
-the part this subresource covers.</p>
+<code>MergePatch</code>, <code>StrategicMergePatch</code> or pydantic-jsonpatcher's
+<code>JsonPatch</code>. Its type sets the request's <code>Content-Type</code>. The API
+server only persists the part this subresource covers.</p>
               </div>
             </td>
             <td>
@@ -15344,9 +15344,9 @@ plugin or OIDC token refresh failed.</p>
 <a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-165" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-165"></a><span class="sd">    Args:</span>
 <a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-166" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-166"></a><span class="sd">        name: The name of the resource whose subresource to patch.</span>
 <a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-167" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-167"></a><span class="sd">        patch: The patch to send: ``ApplyPatch`` (server-side apply),</span>
-<a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-168" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-168"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or ``JsonPatch``. Its type</span>
-<a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-169" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-169"></a><span class="sd">            sets the request's ``Content-Type``. The API server only persists</span>
-<a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-170" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-170"></a><span class="sd">            the part this subresource covers.</span>
+<a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-168" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-168"></a><span class="sd">            ``MergePatch``, ``StrategicMergePatch`` or pydantic-jsonpatcher's</span>
+<a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-169" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-169"></a><span class="sd">            ``JsonPatch``. Its type sets the request's ``Content-Type``. The API</span>
+<a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-170" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-170"></a><span class="sd">            server only persists the part this subresource covers.</span>
 <a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-171" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-171"></a><span class="sd">        namespace: The namespace of the namespaced resource. If not provided,</span>
 <a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-172" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-172"></a><span class="sd">            the namespace provided when creating the API will be used.</span>
 <a id="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-173" name="kubex.api._resize.ResizeAccessor.patch--source--__codelineno-0-173"></a><span class="sd">            The namespace is required for namespaced resources.</span>
@@ -20660,15 +20660,15 @@ to its metadata.</p>
                 <code>patch</code>
             </td>
             <td>
-                  <code><span title="kubex.core.patch.Patch">Patch</span></code>
+                  <code><a class="autorefs autorefs-internal" title="Patch (kubex.core.patch.Patch)" href="../core/#kubex.core.patch.Patch">Patch</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The patch to send, typically changing labels or annotations:
 <code>ApplyPatch</code> (server-side apply), <code>MergePatch</code>,
-<code>StrategicMergePatch</code> or <code>JsonPatch</code>. Its type sets the request's
-<code>Content-Type</code>. An <code>ApplyPatch</code> body is sent with the target
-resource's <code>apiVersion</code> and <code>kind</code>.</p>
+<code>StrategicMergePatch</code> or pydantic-jsonpatcher's <code>JsonPatch</code>. Its
+type sets the request's <code>Content-Type</code>. An <code>ApplyPatch</code> body is
+sent with the target resource's <code>apiVersion</code> and <code>kind</code>.</p>
               </div>
             </td>
             <td>
@@ -21006,9 +21006,9 @@ plugin or OIDC token refresh failed.</p>
 <a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-190" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-190"></a><span class="sd">        name: The name of the resource to patch.</span>
 <a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-191" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-191"></a><span class="sd">        patch: The patch to send, typically changing labels or annotations:</span>
 <a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-192" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-192"></a><span class="sd">            ``ApplyPatch`` (server-side apply), ``MergePatch``,</span>
-<a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-193" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-193"></a><span class="sd">            ``StrategicMergePatch`` or ``JsonPatch``. Its type sets the request's</span>
-<a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-194" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-194"></a><span class="sd">            ``Content-Type``. An ``ApplyPatch`` body is sent with the target</span>
-<a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-195" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-195"></a><span class="sd">            resource's ``apiVersion`` and ``kind``.</span>
+<a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-193" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-193"></a><span class="sd">            ``StrategicMergePatch`` or pydantic-jsonpatcher's ``JsonPatch``. Its</span>
+<a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-194" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-194"></a><span class="sd">            type sets the request's ``Content-Type``. An ``ApplyPatch`` body is</span>
+<a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-195" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-195"></a><span class="sd">            sent with the target resource's ``apiVersion`` and ``kind``.</span>
 <a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-196" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-196"></a><span class="sd">        namespace: The namespace of the namespaced resource to patch. If not provided,</span>
 <a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-197" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-197"></a><span class="sd">            the namespace provided when creating the API will be used.</span>
 <a id="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-198" name="kubex.api._metadata.MetadataAccessor.patch--source--__codelineno-0-198"></a><span class="sd">            The namespace is required for namespaced resources.</span>
