@@ -84,10 +84,10 @@ review = AdmissionReview[Pod].model_validate_json(body)
 
 ## Mutating
 
-Pass an RFC 6902 JSON Patch document against `request.object` to `allow(patch=...)`. It takes JSON text or bytes, so `JsonPatch(...).serialize()` works directly. `allow()` sets `patchType: JSONPatch`, and the patch is base64-encoded on the wire:
+Pass an RFC 6902 JSON Patch document against `request.object` to `allow(patch=...)`. It takes JSON text or bytes, so `JsonPatch(...).serialize()` works directly, with [`JsonPatch`](../operations/patch.md#jsonpatch) from pydantic-jsonpatcher. `allow()` sets `patchType: JSONPatch`, and the patch is base64-encoded on the wire:
 
 ```python
-from kubex.core.patch import JsonPatch
+from pydantic_jsonpatcher import JsonPatch
 
 patch = JsonPatch().add("/metadata/labels/admitted-by", "my-webhook")
 response = request.allow(patch=patch.serialize())

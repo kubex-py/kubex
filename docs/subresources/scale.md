@@ -123,10 +123,10 @@ updated = await api.scale.patch(
 print(f"New desired replicas: {updated.spec.replicas}")
 ```
 
-`JsonPatch` is also accepted — useful when you want operation-level control such as `test` for optimistic concurrency:
+[`JsonPatch`](../operations/patch.md#jsonpatch) from pydantic-jsonpatcher is also accepted — useful when you want operation-level control such as `test` for optimistic concurrency:
 
 ```python
-from kubex.core.patch import JsonPatch
+from pydantic_jsonpatcher import JsonPatch
 
 updated = await api.scale.patch(
     "my-deployment",

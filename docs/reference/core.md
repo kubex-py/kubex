@@ -32,13 +32,10 @@ Auto-generated reference for the `kubex.core` module.
 
 ::: kubex.core.patch
 
-## JSON Patch (RFC 6902)
-
-::: kubex.core.json_patch
-
-## JSON Pointer (RFC 6901)
-
-::: kubex.core.json_pointer
+`JsonPatch` (RFC 6902) and `JsonPointer` (RFC 6901) are not part of kubex. They come from
+[pydantic-jsonpatcher](https://github.com/kubex-py/pydantic-jsonpatcher) and
+[pydantic-jsonpointer](https://github.com/kubex-py/pydantic-jsonpointer); see
+[Patch](../operations/patch.md#jsonpatch).
 
 ## Subresource definitions
 

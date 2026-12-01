@@ -14,7 +14,7 @@ This section covers the full set of operations you can perform on Kubernetes res
 
 - :material-file-edit: **[Patch](patch.md)**
 
-    All three patch strategies: `MergePatch`, `StrategicMergePatch`, and `JsonPatch` (RFC 6902) with its fluent builder API and JSON Pointer paths.
+    All four patch types: `MergePatch`, `StrategicMergePatch`, `ApplyPatch` (server-side apply), and pydantic-jsonpatcher's `JsonPatch` (RFC 6902) with its fluent builder API and JSON Pointer paths.
 
 - :material-timer: **[Timeouts](timeouts.md)**
 

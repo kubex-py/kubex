@@ -8,10 +8,11 @@ from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable
 
 import pytest
+from pydantic_jsonpatcher import JsonPatch
 
 from kubex.api import Api
 from kubex.configuration import ClientConfiguration
-from kubex.core.patch import ApplyPatch, JsonPatch
+from kubex.core.patch import ApplyPatch
 from kubex.k8s.v1_35.core.v1.config_map import ConfigMap
 from kubex.k8s.v1_35.core.v1.namespace import Namespace
 from kubex.k8s.v1_35.core.v1.pod import Pod

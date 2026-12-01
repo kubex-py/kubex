@@ -107,6 +107,8 @@ dev = [
     "kubex-k8s-1-35",
     "mypy==2.4.0",
     "pre-commit>=4.0.1",
+    # Pre-1.0 minor releases may break; widen to >=1,<2 after pydantic-jsonpatcher 1.0.
+    "pydantic-jsonpatcher>=0.1.0b1,<0.2",
     "pytest-cov>=5.0.0",
     "pytest>=8.3.3",
     "ruff==0.15.22",

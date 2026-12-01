@@ -107,10 +107,10 @@ updated = await api.ephemeral_containers.patch(
 )
 ```
 
-`JsonPatch` is also accepted — useful when you want to append by index without re-sending the whole list:
+[`JsonPatch`](../operations/patch.md#jsonpatch) from pydantic-jsonpatcher is also accepted — useful when you want to append by index without re-sending the whole list:
 
 ```python
-from kubex.core.patch import JsonPatch
+from pydantic_jsonpatcher import JsonPatch
 
 updated = await api.ephemeral_containers.patch(
     "my-pod",

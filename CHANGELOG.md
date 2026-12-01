@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the `Patch` protocol's `serialize()` takes no arguments: code holding a `Patch`
+  can no longer pass `by_alias`, `exclude_unset` or `exclude_none`. `MergePatch`,
+  `StrategicMergePatch` and `ApplyPatch` keep theirs.
+
+### Removed
+
+- **Breaking:** `JsonPatch`, the `JsonPatch*` operations and `JsonPointer`, with the modules
+  `kubex.core.json_patch` and `kubex.core.json_pointer`. They are separate libraries now, which
+  kubex does not depend on:
+  [pydantic-jsonpatcher](https://github.com/kubex-py/pydantic-jsonpatcher) and
+  [pydantic-jsonpointer](https://github.com/kubex-py/pydantic-jsonpointer). Run
+  `pip install pydantic-jsonpatcher`, which installs both, and import from
+  `pydantic_jsonpatcher` and `pydantic_jsonpointer` instead of `kubex.core.patch`. Requests are
+  the same as before.
+
 ## [0.1.0-beta.6] - 2026-11-24
 
 ### Added

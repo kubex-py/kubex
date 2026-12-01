@@ -5,29 +5,8 @@ from typing import Any, ClassVar, Generic, Protocol, TypeVar
 
 from pydantic import BaseModel
 
-from kubex.core.json_patch import (
-    JsonPatch,
-    JsonPatchAdd,
-    JsonPatchCopy,
-    JsonPatchMove,
-    JsonPatchOperation,
-    JsonPatchRemove,
-    JsonPatchReplace,
-    JsonPatchTest,
-)
-from kubex.core.json_pointer import JsonPointer
-
 __all__ = [
     "ApplyPatch",
-    "JsonPatch",
-    "JsonPatchAdd",
-    "JsonPatchCopy",
-    "JsonPatchMove",
-    "JsonPatchOperation",
-    "JsonPatchRemove",
-    "JsonPatchReplace",
-    "JsonPatchTest",
-    "JsonPointer",
     "MergePatch",
     "Patch",
     "StrategicMergePatch",
@@ -37,15 +16,15 @@ P = TypeVar("P", bound=BaseModel)
 
 
 class Patch(Protocol):
+    """A patch the API accepts: its media type, and its body as `serialize()` writes it.
+
+    Any object with these two will do: the patch types of this module, or a `JsonPatch`
+    from pydantic-jsonpatcher, which kubex does not depend on.
+    """
+
     content_type_header: ClassVar[str]
 
-    def serialize(
-        self,
-        *,
-        by_alias: bool = True,
-        exclude_unset: bool = True,
-        exclude_none: bool = True,
-    ) -> str | bytes: ...
+    def serialize(self) -> str | bytes: ...
 
 
 class ApplyPatch(Patch, Generic[P]):

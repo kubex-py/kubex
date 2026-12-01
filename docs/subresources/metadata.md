@@ -77,10 +77,11 @@ updated = await api.metadata.patch(
 print(updated.metadata.labels)
 ```
 
-`JsonPatch` is also accepted — useful when you want to set or remove a single label without re-sending the full label map:
+[`JsonPatch`](../operations/patch.md#jsonpatch) from pydantic-jsonpatcher is also accepted — useful when you want to set or remove a single label without re-sending the full label map:
 
 ```python
-from kubex.core.patch import JsonPatch, JsonPointer
+from pydantic_jsonpatcher import JsonPatch
+from pydantic_jsonpointer import JsonPointer
 
 # Single label, with `/` in the key safely escaped via JsonPointer.
 label_path = JsonPointer("/metadata/labels") / "example.com/version"

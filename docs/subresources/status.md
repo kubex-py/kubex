@@ -133,10 +133,10 @@ updated = await api.status.patch(
 )
 ```
 
-`JsonPatch` is also accepted for operation-level control (e.g., conditional updates with `test`):
+[`JsonPatch`](../operations/patch.md#jsonpatch) from pydantic-jsonpatcher is also accepted for operation-level control (e.g., conditional updates with `test`):
 
 ```python
-from kubex.core.patch import JsonPatch
+from pydantic_jsonpatcher import JsonPatch
 
 updated = await api.status.patch(
     "my-deployment",

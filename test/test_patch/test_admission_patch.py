@@ -1,7 +1,7 @@
-"""kubex's JsonPatch as an admission webhook's patch.
+"""pydantic-jsonpatcher's JsonPatch as an admission webhook's patch.
 
 The admission models are kubex-core's (kubex-py/kubex-core, which tests them on their
-own); this checks that kubex's JsonPatch serializes into an AdmissionResponse.
+own); this checks that a JsonPatch serializes into an AdmissionResponse.
 """
 
 from __future__ import annotations
@@ -11,8 +11,8 @@ import json
 from typing import Any
 
 import pytest
+from pydantic_jsonpatcher import JsonPatch
 
-from kubex.core.patch import JsonPatch
 from kubex.k8s.v1_35.core.v1.pod import Pod
 from kubex_core.models.admission import AdmissionRequest, AdmissionReview
 

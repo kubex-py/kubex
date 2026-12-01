@@ -47,6 +47,24 @@ Kubex supports two HTTP client backends. Install the one you prefer:
 !!! note "Trio"
     Trio support is provided through the httpx backend only. `kubex[aiohttp]` works with asyncio only.
 
+## JSON Patch
+
+To send JSON Patch (RFC 6902) requests, add [pydantic-jsonpatcher](https://github.com/kubex-py/pydantic-jsonpatcher). Kubex does not depend on it: `MergePatch`, `StrategicMergePatch` and `ApplyPatch` work without it.
+
+=== "uv"
+
+    ```shell
+    uv add pydantic-jsonpatcher
+    ```
+
+=== "pip"
+
+    ```shell
+    pip install pydantic-jsonpatcher
+    ```
+
+See [Patch](../operations/patch.md#jsonpatch) for how to use it.
+
 ## Kubernetes model packages
 
 Kubex ships separate model packages per Kubernetes minor version. Install the package matching your cluster:
